@@ -125,14 +125,14 @@ const BackendLoadingScreen = ({ onBackendReady }) => {
             <div className="relative group">
               <img 
                 src="/images/jobbylogo.png" 
-                alt="Jobby Logo" 
+                alt="HireNova Logo"
                 className="h-20 w-20 rounded-2xl shadow-2xl ring-4 ring-white/30 group-hover:ring-blue-300/50 transition-all duration-500" 
               />
               <div className="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-purple-400/20 rounded-2xl"></div>
               <div className="absolute -inset-1 bg-gradient-to-r from-blue-400 to-purple-400 rounded-2xl opacity-30 blur-md"></div>
             </div>
           </div>
-          <h1 className="text-3xl font-bold text-white mb-2 bg-gradient-to-r from-white to-blue-100 bg-clip-text text-transparent">Jobby</h1>
+          <h1 className="text-3xl font-bold text-white mb-2 bg-gradient-to-r from-white to-blue-100 bg-clip-text text-transparent">HireNova</h1>
           <p className="text-blue-100 text-base">Professional Job Portal</p>
         </div>
 

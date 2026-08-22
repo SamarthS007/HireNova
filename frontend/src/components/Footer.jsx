@@ -9,10 +9,10 @@ const Footer = () => {
             <div className="flex items-center justify-center md:justify-start mb-2">
               <img 
                 src="/images/jobbylogo.png" 
-                alt="Jobby Logo" 
+                alt="HireNova Logo"
                 className="h-10 w-10 mr-3 rounded-lg shadow-lg ring-2 ring-blue-400/30" 
               />
-              <h3 className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Jobby</h3>
+              <h3 className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">HireNova</h3>
             </div>
             <p className="text-gray-400 text-sm mt-1">Professional Job Portal Platform</p>
           </div>
@@ -55,7 +55,7 @@ const Footer = () => {
           {/* Copyright */}
           <div className="text-center md:text-right">
             <p className="text-gray-400 text-sm">
-              2026 Jobby. Built by DevLohani
+              2026 HireNova. Built by DevLohani
             </p>
             <p className="text-gray-500 text-xs mt-1">
               Powered by React • Node.js • MongoDB

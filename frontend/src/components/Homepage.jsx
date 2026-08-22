@@ -68,11 +68,11 @@ const Homepage = ({ onSignIn, onSignUp, onPostJob, showStandaloneHeader = true }
                   <div className="absolute inset-0 bg-blue-600/20 rounded-xl blur"></div>
                   <img 
                     src="/images/jobbylogo.png" 
-                    alt="Jobby Logo" 
+                    alt="HireNova Logo"
                     className="h-11 w-11 rounded-xl relative" 
                   />
                 </div>
-                <h1 className="text-2xl font-bold text-gray-900">Jobby</h1>
+                <h1 className="text-2xl font-bold text-gray-900">HireNova</h1>
               </div>
 
               <div className="flex items-center gap-3">
@@ -247,7 +247,7 @@ const Homepage = ({ onSignIn, onSignUp, onPostJob, showStandaloneHeader = true }
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Why Choose Jobby?
+              Why Choose HireNova?
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               Your trusted partner in finding the perfect career opportunity

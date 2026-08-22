@@ -56,7 +56,7 @@ app.use('/api', require('./routes/health'));
 app.use('/api/ai', require('./routes/aiRoutes'));
 app.get('/', (req, res) => {
   res.json({ 
-    message: 'Jobby API is running',
+    message: 'HireNova API is running',
     version: '2.0.0',
     features: [
       'User Authentication',

@@ -111,13 +111,13 @@ const AppContent = () => {
                 <div className="relative">
                   <img 
                     src="/images/jobbylogo.png" 
-                    alt="Jobby Logo" 
+                    alt="HireNova Logo"
                     className="h-12 w-12 rounded-xl shadow-lg ring-2 ring-blue-100 group-hover:ring-blue-300 transition-all duration-300 group-hover:scale-105" 
                   />
                   <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 </div>
                 <div className="">
-                  <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent group-hover:from-blue-700 group-hover:to-purple-700 transition-all duration-300">Jobby</h1>
+                  <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent group-hover:from-blue-700 group-hover:to-purple-700 transition-all duration-300">HireNova</h1>
                   <p className="text-sm text-gray-500 group-hover:text-blue-600 transition-colors duration-300">Professional Job Portal</p>
                 </div>
               </div>
@@ -332,7 +332,7 @@ const AppContent = () => {
                   onClick={() => setCurrentView('homepage')}
                   className="text-left hover:opacity-80 transition-opacity"
                 >
-                  <h1 className="text-2xl font-bold">Jobby</h1>
+                  <h1 className="text-2xl font-bold">HireNova</h1>
                   <p className="text-sm opacity-90">Find Your Dream Job</p>
                 </button>
               </div>
