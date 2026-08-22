@@ -46,7 +46,6 @@ const JobCard = ({ job, isEmployer = false, onUpdate }) => {
     <>
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-200">
         <div className="p-6">
-          {/* Header */}
           <div className="flex justify-between items-start mb-4">
             <div className="flex-1">
               <div className="flex items-center gap-3 mb-2">
@@ -90,7 +89,6 @@ const JobCard = ({ job, isEmployer = false, onUpdate }) => {
             )}
           </div>
 
-          {/* Job Details */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
             <div className="flex items-center text-sm text-gray-600">
               <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
@@ -115,7 +113,6 @@ const JobCard = ({ job, isEmployer = false, onUpdate }) => {
             </div>
           </div>
 
-          {/* Skills */}
           {job.skills && job.skills.length > 0 && (
             <div className="mb-4">
               <div className="flex flex-wrap gap-2">
@@ -136,7 +133,6 @@ const JobCard = ({ job, isEmployer = false, onUpdate }) => {
             </div>
           )}
 
-          {/* Description Preview */}
           <div className="mb-4">
             <p className="text-gray-700 text-sm leading-relaxed">
               {isExpanded 
@@ -154,7 +150,6 @@ const JobCard = ({ job, isEmployer = false, onUpdate }) => {
             )}
           </div>
 
-          {/* Stats (for employers) */}
           {isEmployer && (
             <div className="grid grid-cols-2 gap-4 mb-4 p-3 bg-gray-50 rounded-lg">
               <div className="text-center">
@@ -168,7 +163,6 @@ const JobCard = ({ job, isEmployer = false, onUpdate }) => {
             </div>
           )}
 
-          {/* Footer */}
           <div className="flex items-center justify-between pt-4 border-t border-gray-100">
             <div className="text-sm text-gray-500">
               Posted {job.postedAgo || 'recently'}
@@ -198,7 +192,6 @@ const JobCard = ({ job, isEmployer = false, onUpdate }) => {
         </div>
       </div>
 
-      {/* Application Modal */}
       {showApplicationModal && (
         <ApplicationModal 
           job={job} 
@@ -209,7 +202,6 @@ const JobCard = ({ job, isEmployer = false, onUpdate }) => {
   );
 };
 
-// Simple Application Modal Component
 const ApplicationModal = ({ job, onClose }) => {
   const [formData, setFormData] = useState({
     coverLetter: '',
@@ -236,7 +228,6 @@ const ApplicationModal = ({ job, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      {/* Dim background overlay */}
       <div
         className="absolute inset-0 z-0 bg-black/40"
         onClick={onClose}

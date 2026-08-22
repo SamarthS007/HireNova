@@ -387,7 +387,7 @@ class SerperService {
       let match;
       while ((match = salaryRegex.exec(text)) !== null) {
         const salary = parseInt(match[1].replace(/,/g, ''));
-        if (salary > 20 && salary < 500) { // Assume it's in thousands
+        if (salary > 20 && salary < 500) {
           salaries.push(salary * 1000);
         } else if (salary >= 20000 && salary <= 500000) {
           salaries.push(salary);

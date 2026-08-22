@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-/* Custom animations */
 @keyframes slideInFromRight {
   from {
     transform: translateX(100%);
@@ -58,7 +57,6 @@
   }
 }
 
-/* Utility classes */
 .animate-slide-in-right {
   animation: slideInFromRight 0.5s ease-out;
 }
@@ -91,7 +89,6 @@
   animation-direction: reverse;
 }
 
-/* Custom scrollbar */
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
 }
@@ -110,12 +107,10 @@
   background: #94a3b8;
 }
 
-/* Smooth transitions for all elements */
 * {
   transition: all 0.2s ease;
 }
 
-/* Professional gradient backgrounds */
 .bg-gradient-professional {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
@@ -128,20 +123,17 @@
   background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
 }
 
-/* Hover effects */
 .hover-lift:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 }
 
-/* Focus styles for better accessibility */
 .focus-ring:focus {
   outline: none;
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
   border-color: #3b82f6;
 }
 
-/* Loading animations */
 .loading-dots {
   display: inline-block;
 }
@@ -158,7 +150,6 @@
   80%, 100% { content: '...'; }
 }
 
-/* Line clamp utilities */
 .line-clamp-2 {
   overflow: hidden;
   display: -webkit-box;
@@ -173,7 +164,6 @@
   -webkit-line-clamp: 3;
 }
 
-/* Custom scrollbar for job results */
 .job-results::-webkit-scrollbar {
   width: 8px;
 }

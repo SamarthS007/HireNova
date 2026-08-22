@@ -33,17 +33,15 @@ const signIn = async (req, res) => {
 
     const { accessToken, refreshToken } = generateTokens(user._id);
 
-    // Save refresh token to user model
     user.refreshTokens = user.refreshTokens || [];
     user.refreshTokens.push(refreshToken);
     await user.save();
 
-    // Set HTTP-only cookie
     res.cookie('jwt', refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'None', // required if frontend and backend are on different domains
-      maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
+      sameSite: 'None',
+      maxAge: 7 * 24 * 60 * 60 * 1000
     });
 
     res.status(200).json({
@@ -55,7 +53,7 @@ const signIn = async (req, res) => {
           email: user.email,
           role: user.role
         },
-        token: accessToken // Returning accessToken as 'token' to keep frontend mostly compatible if possible, or just accessToken.
+        token: accessToken
       }
     });
 

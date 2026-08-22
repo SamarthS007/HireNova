@@ -130,7 +130,6 @@ const PostJobModal = ({ onClose, onJobCreated }) => {
       <div className="absolute inset-0 bg-black/40" onClick={onClose}></div>
       <div className="relative bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
         <div className="p-6">
-          {/* Header */}
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-2xl font-bold text-gray-900">Post a New Job</h2>
             <button

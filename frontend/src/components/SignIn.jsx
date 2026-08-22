@@ -24,7 +24,6 @@ const SignIn = ({ onBackToHome }) => {
     
     const result = await signIn(formData);
     if (!result.success) {
-      // Make the error message more user-friendly
       const errorMessage = result.error === 'Invalid credentials' 
         ? 'Wrong email or password. Please check your credentials and try again.'
         : result.error;

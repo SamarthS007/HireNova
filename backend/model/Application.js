@@ -89,13 +89,11 @@ const applicationSchema = new mongoose.Schema({
   toObject: { virtuals: true }
 });
 
-// Compound index to prevent duplicate applications
 applicationSchema.index({ job: 1, applicant: 1 }, { unique: true });
 applicationSchema.index({ applicant: 1, status: 1 });
 applicationSchema.index({ job: 1, status: 1 });
 applicationSchema.index({ createdAt: -1 });
 
-// Virtual for application age
 applicationSchema.virtual('appliedAgo').get(function() {
   const now = new Date();
   const applied = new Date(this.createdAt);
@@ -109,9 +107,7 @@ applicationSchema.virtual('appliedAgo').get(function() {
   return `${Math.floor(diffDays / 30)} months ago`;
 });
 
-// Pre-save middleware to update timeline
 applicationSchema.pre('save', function(next) {
-  // If status changed, add to timeline
   if (this.isModified('status')) {
     this.timeline.push({
       status: this.status,
@@ -121,7 +117,6 @@ applicationSchema.pre('save', function(next) {
   next();
 });
 
-// Static methods
 applicationSchema.statics.getApplicationsByJob = function(jobId) {
   return this.find({ job: jobId })
     .populate('applicant', 'name email')
@@ -146,7 +141,6 @@ applicationSchema.statics.getApplicationStats = function(jobId) {
   ]);
 };
 
-// Instance methods
 applicationSchema.methods.updateStatus = function(newStatus, notes = '') {
   this.status = newStatus;
   this.timeline.push({

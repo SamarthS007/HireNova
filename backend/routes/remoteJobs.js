@@ -4,15 +4,12 @@ const axios = require('axios');
 
 console.log('📋 Remote jobs route module loaded');
 
-// Simple rate limiting cache
 let lastRequestTime = 0;
-const MIN_REQUEST_INTERVAL = 5000; // 5 seconds between requests (more lenient)
+const MIN_REQUEST_INTERVAL = 5000;
 
-// Cache for API results
 const apiCache = new Map();
-const CACHE_DURATION = 10 * 60 * 1000; // 10 minutes
+const CACHE_DURATION = 10 * 60 * 1000;
 
-// Mock job data as fallback - comprehensive list with search-aware filtering
 const getMockJobs = (searchQuery = '', locationQuery = '', limit = 20) => {
   const allMockJobs = [
     {
@@ -157,13 +154,11 @@ const getMockJobs = (searchQuery = '', locationQuery = '', limit = 20) => {
     }
   ];
 
-  // Smart filtering based on search query
   let filteredJobs = [...allMockJobs];
   
   if (searchQuery && searchQuery.trim()) {
     const query = searchQuery.toLowerCase().trim();
     
-    // Score-based matching
     filteredJobs = allMockJobs.map(job => {
       let score = 0;
       const searchableText = (
@@ -173,21 +168,16 @@ const getMockJobs = (searchQuery = '', locationQuery = '', limit = 20) => {
         job.tags.join(' ')
       ).toLowerCase();
       
-      // Exact title match gets highest score
       if (job.title.toLowerCase().includes(query)) score += 10;
       
-      // Tag matches get good score
       job.tags.forEach(tag => {
         if (tag.toLowerCase().includes(query)) score += 5;
       });
       
-      // Description matches get moderate score
       if (job.description.toLowerCase().includes(query)) score += 3;
       
-      // Company matches get low score
       if (job.company_name.toLowerCase().includes(query)) score += 1;
       
-      // Partial word matches
       const queryWords = query.split(' ');
       queryWords.forEach(word => {
         if (word.length > 2 && searchableText.includes(word)) {
@@ -200,13 +190,11 @@ const getMockJobs = (searchQuery = '', locationQuery = '', limit = 20) => {
     .filter(job => job.relevanceScore > 0)
     .sort((a, b) => b.relevanceScore - a.relevanceScore);
     
-    // If no matches found, return some general jobs anyway
     if (filteredJobs.length === 0) {
       filteredJobs = allMockJobs.slice(0, Math.min(5, parseInt(limit)));
     }
   }
   
-  // Location filtering (if provided)
   if (locationQuery && locationQuery.trim()) {
     const location = locationQuery.toLowerCase().trim();
     const locationFiltered = filteredJobs.filter(job => 
@@ -220,11 +208,9 @@ const getMockJobs = (searchQuery = '', locationQuery = '', limit = 20) => {
     }
   }
   
-  // Return requested number of jobs
   return filteredJobs.slice(0, Math.min(parseInt(limit), filteredJobs.length));
 };
 
-// Fetch jobs from Remotive API
 const fetchRemotiveJobs = async (searchQuery, limit = 20) => {
   try {
     const cacheKey = `remotive_${searchQuery}_${limit}`;
@@ -267,7 +253,6 @@ const fetchRemotiveJobs = async (searchQuery, limit = 20) => {
   }
 };
 
-// Fetch jobs from Serper API
 const fetchSerperJobs = async (searchQuery, location = '', limit = 20) => {
   try {
     const apiKey = process.env.SERPER_API_KEY;
@@ -332,7 +317,6 @@ const fetchSerperJobs = async (searchQuery, location = '', limit = 20) => {
   }
 };
 
-// GET /api/remotive-jobs - Search for remote jobs using both APIs
 router.get('/remotive-jobs', async (req, res) => {
   console.log('🔍 Remote jobs endpoint hit!');
   try {
@@ -340,16 +324,13 @@ router.get('/remotive-jobs', async (req, res) => {
     
     console.log(`Job search request: "${search}" in "${location}"`);
 
-    // Fetch from both APIs in parallel
     const [remotiveJobs, serperJobs] = await Promise.all([
       fetchRemotiveJobs(search, Math.ceil(limit / 2)),
       fetchSerperJobs(search, location, Math.ceil(limit / 2))
     ]);
 
-    // Combine results from both APIs
     let allJobs = [...remotiveJobs, ...serperJobs];
 
-    // If both APIs fail, use mock data
     if (allJobs.length === 0) {
       console.log('Both APIs failed, using mock data');
       allJobs = getMockJobs(search, location, limit);
@@ -361,7 +342,6 @@ router.get('/remotive-jobs', async (req, res) => {
       });
     }
 
-    // Apply location filtering if needed
     if (location && location.trim()) {
       const locationLower = location.toLowerCase();
       allJobs = allJobs.filter(job => 
@@ -371,7 +351,6 @@ router.get('/remotive-jobs', async (req, res) => {
       );
     }
 
-    // Limit total results
     allJobs = allJobs.slice(0, parseInt(limit));
 
     const sources = [...new Set(allJobs.map(job => job.source))];
@@ -387,7 +366,6 @@ router.get('/remotive-jobs', async (req, res) => {
   } catch (error) {
     console.error('Error in job search:', error);
     
-    // Fallback to mock data on any error
     const { search = '', location = '', limit = 20 } = req.query;
     const mockJobs = getMockJobs(search, location, limit);
     

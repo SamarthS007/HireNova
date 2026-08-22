@@ -12,11 +12,9 @@ const logout = async (req, res) => {
 
     const refreshToken = cookies.jwt;
 
-    // Find user with this refresh token
     const user = await User.findOne({ refreshTokens: refreshToken });
     
     if (user) {
-      // Remove token from user db
       user.refreshTokens = user.refreshTokens.filter(rt => rt !== refreshToken);
       await user.save();
     }

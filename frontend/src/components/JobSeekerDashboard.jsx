@@ -61,7 +61,6 @@ const styles = `
   }
 `;
 
-// Inject styles
 if (typeof document !== 'undefined') {
   const styleSheet = document.createElement('style');
   styleSheet.textContent = styles;
@@ -100,7 +99,7 @@ const JobSeekerDashboard = ({ onNavigateHome }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedJob, setSelectedJob] = useState(null);
   const [showApplicationModal, setShowApplicationModal] = useState(false);
-  const [jobSource, setJobSource] = useState('local'); // 'local' or 'remote'
+  const [jobSource, setJobSource] = useState('local');
   const [filters, setFilters] = useState({
     category: '',
     location: '',
@@ -110,7 +109,6 @@ const JobSeekerDashboard = ({ onNavigateHome }) => {
   const savedLocalFiltersRef = useRef({ location: '', jobType: '' });
   const filtersSnapshotRef = useRef(filters);
 
-  // AI Cover Letter State
   const [aiJobDetails, setAiJobDetails] = useState({ title: '', company: '', description: '' });
   const [aiGeneratedLetter, setAiGeneratedLetter] = useState('');
   const [isGeneratingAI, setIsGeneratingAI] = useState(false);
@@ -141,7 +139,6 @@ const JobSeekerDashboard = ({ onNavigateHome }) => {
     }
   }, [jobSource]);
 
-  // Helper function to calculate time ago
   const getTimeAgo = (dateString) => {
     const now = new Date();
     const posted = new Date(dateString);
@@ -215,14 +212,12 @@ const JobSeekerDashboard = ({ onNavigateHome }) => {
         page: 1
       };
       
-      // Remove undefined values
       Object.keys(params).forEach(key => params[key] === undefined && delete params[key]);
       
       console.log('Fetching jobs with params:', params);
       const response = await jobAPI.getAllJobs(params);
       console.log('Full API response:', response);
       
-      // The response should have a jobs array
       if (response && response.jobs && Array.isArray(response.jobs)) {
         console.log('Jobs received:', response.jobs.length, response.jobs);
         
@@ -362,7 +357,6 @@ const JobSeekerDashboard = ({ onNavigateHome }) => {
       setJobs(filteredJobs);
     } catch (error) {
       console.error('Error fetching remote jobs:', error);
-      // Show some fallback jobs even on error
       const fallbackJobs = [
         {
           _id: 'fallback_1',
@@ -445,7 +439,7 @@ const JobSeekerDashboard = ({ onNavigateHome }) => {
   const handleApplicationSuccess = () => {
     setShowApplicationModal(false);
     setSelectedJob(null);
-    fetchApplications(); // Refresh applications
+    fetchApplications();
   };
 
   const applyToJob = async (jobId) => {
@@ -527,7 +521,6 @@ const JobSeekerDashboard = ({ onNavigateHome }) => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Hero Header */}
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="flex flex-wrap items-center justify-between gap-6">
@@ -547,7 +540,6 @@ const JobSeekerDashboard = ({ onNavigateHome }) => {
               <p className="text-gray-500 mt-1">Keep things focused: search locally or browse curated remote roles.</p>
             </div>
             <div className="flex flex-wrap items-center gap-4 justify-end">
-              {/* Job Source Toggle */}
               <div className="flex items-center rounded-xl border border-gray-200 bg-gray-100 p-1">
                 <button
                   onClick={() => setJobSource('local')}
@@ -592,7 +584,6 @@ const JobSeekerDashboard = ({ onNavigateHome }) => {
         </div>
       </div>
 
-      {/* Modern Navigation Tabs */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
         <div className="bg-white border border-gray-200 rounded-2xl shadow-sm p-1">
           <nav className="flex gap-2">
@@ -620,7 +611,6 @@ const JobSeekerDashboard = ({ onNavigateHome }) => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {activeTab === 'jobs' && (
           <div className="space-y-8">
-            {/* Enhanced Search and Filters */}
             <div className="bg-white/80 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20 p-8">
               <div className="mb-6">
                 <h2 className="text-2xl font-bold text-gray-900 mb-2">Find Your Perfect Job</h2>
@@ -628,7 +618,6 @@ const JobSeekerDashboard = ({ onNavigateHome }) => {
               </div>
               
               <form onSubmit={handleSearch} className="space-y-6">
-                {/* Main Search Bar */}
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                     <svg className="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -653,7 +642,6 @@ const JobSeekerDashboard = ({ onNavigateHome }) => {
                   </button>
                 </div>
 
-                {/* Advanced Filters */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="space-y-2">
                     <label className="block text-sm font-medium text-gray-700">Category</label>
@@ -744,7 +732,6 @@ const JobSeekerDashboard = ({ onNavigateHome }) => {
               </form>
             </div>
 
-            {/* Job Listings */}
             {loading ? (
               <div className="flex justify-center py-16">
                 <div className="text-center">
@@ -827,7 +814,6 @@ const JobSeekerDashboard = ({ onNavigateHome }) => {
                     
                     <p className="text-gray-600 mb-4 line-clamp-2 leading-relaxed">{job.description}</p>
                     
-                    {/* Skills */}
                     {job.skills && job.skills.length > 0 && (
                       <div className="mb-4">
                         <div className="flex flex-wrap gap-2">
@@ -969,7 +955,6 @@ const JobSeekerDashboard = ({ onNavigateHome }) => {
                         </div>
                       </div>
 
-                      {/* Job details */}
                       {application.job.salary && (
                         <div className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg mt-4">
                           <div className="flex items-center gap-1 text-sm text-gray-600">
@@ -991,7 +976,6 @@ const JobSeekerDashboard = ({ onNavigateHome }) => {
                         </div>
                       )}
 
-                      {/* Application metadata */}
                       <div className="flex items-center mt-4 pt-4 border-t border-gray-100">
                         <div className="text-xs text-gray-400">
                           Application ID: {application._id?.slice(-8)}
@@ -1038,7 +1022,6 @@ const JobSeekerDashboard = ({ onNavigateHome }) => {
               )}
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {/* Left side: Input Form */}
                 <div className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Job Title</label>
@@ -1091,7 +1074,6 @@ const JobSeekerDashboard = ({ onNavigateHome }) => {
                   </button>
                 </div>
 
-                {/* Right side: Generated Letter */}
                 <div className="bg-gray-50 rounded-2xl p-6 border-2 border-gray-100 flex flex-col h-full">
                   <div className="flex justify-between items-center mb-4">
                     <label className="block text-sm font-bold text-gray-800 uppercase tracking-wider">Generated Result</label>
@@ -1117,7 +1099,6 @@ const JobSeekerDashboard = ({ onNavigateHome }) => {
         )}
       </div>
 
-      {/* Job Application Modal */}
       <JobApplicationModal 
         job={selectedJob}
         isOpen={showApplicationModal}

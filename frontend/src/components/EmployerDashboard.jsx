@@ -3,7 +3,6 @@ import { jobAPI, applicationAPI } from '../services/api';
 import JobPostingModal from './JobPostingModal';
 import ApplicationsModal from './ApplicationsModal';
 
-// Add custom styles for animations
 const styles = `
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(20px); }
@@ -24,7 +23,6 @@ const styles = `
   }
 `;
 
-// Inject styles
 if (typeof document !== 'undefined') {
   const styleSheet = document.createElement('style');
   styleSheet.textContent = styles;
@@ -47,7 +45,6 @@ const EmployerDashboard = ({ onNavigateHome }) => {
   useEffect(() => {
     fetchDashboardData();
 
-    // Listen for job posted events to refresh immediately
     const handleJobPosted = () => {
       console.log('Job posted, refreshing employer dashboard...');
       fetchDashboardData();
@@ -84,7 +81,6 @@ const EmployerDashboard = ({ onNavigateHome }) => {
       
     } catch (error) {
       console.error('Error fetching dashboard data:', error);
-      // Set empty defaults on error
       setStats({
         totalJobs: 0,
         totalApplications: 0,
@@ -159,7 +155,6 @@ const EmployerDashboard = ({ onNavigateHome }) => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="flex flex-wrap items-center justify-between gap-6">
@@ -181,7 +176,6 @@ const EmployerDashboard = ({ onNavigateHome }) => {
         </div>
       </div>
 
-      {/* Modern Navigation Tabs */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
         <div className="bg-white border border-gray-200 rounded-2xl shadow-sm p-1">
           <nav className="flex gap-2">
@@ -209,7 +203,6 @@ const EmployerDashboard = ({ onNavigateHome }) => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {activeTab === 'overview' && (
           <div className="space-y-8">
-            {/* Stats Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
                 <div className="flex items-center">
@@ -238,7 +231,6 @@ const EmployerDashboard = ({ onNavigateHome }) => {
               </div>
             </div>
 
-            {/* Recent Jobs */}
             <div className="bg-white rounded-xl shadow-sm border border-gray-100">
               <div className="px-6 py-4 border-b border-gray-100">
                 <h3 className="text-lg font-semibold text-gray-900">Recent Job Postings</h3>
@@ -477,7 +469,6 @@ const EmployerDashboard = ({ onNavigateHome }) => {
         </div>
       )}
       
-      {/* Applications Modal */}
       {showApplicationsModal && selectedJob && (
         <ApplicationsModal
           job={selectedJob}

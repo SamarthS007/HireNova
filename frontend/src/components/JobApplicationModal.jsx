@@ -9,7 +9,6 @@ const JobApplicationModal = ({ job, isOpen, onClose, onApplicationSuccess }) => 
   const [isGenerating, setIsGenerating] = useState(false);
 
   useEffect(() => {
-    // Get user profile from localStorage
     const user = JSON.parse(localStorage.getItem('user') || '{}');
     setUserProfile(user);
   }, []);
@@ -60,14 +59,12 @@ const JobApplicationModal = ({ job, isOpen, onClose, onApplicationSuccess }) => 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      {/* Dim background overlay */}
       <div
         className="absolute inset-0 z-0 bg-black/40"
         onClick={onClose}
         aria-hidden="true"
       ></div>
       <div className="relative z-10 w-full max-w-md rounded-xl bg-white">
-        {/* Header */}
         <div className="border-b border-gray-200 px-6 py-4 rounded-t-xl">
           <div className="flex justify-between items-start">
             <div>
@@ -86,7 +83,6 @@ const JobApplicationModal = ({ job, isOpen, onClose, onApplicationSuccess }) => 
           </div>
         </div>
 
-        {/* Content */}
         <div className="p-6">
           {error && (
             <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4">
@@ -148,7 +144,6 @@ const JobApplicationModal = ({ job, isOpen, onClose, onApplicationSuccess }) => 
             ></textarea>
           </div>
 
-          {/* Action Buttons */}
           <div className="flex space-x-4">
             <button
               onClick={onClose}

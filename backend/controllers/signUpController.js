@@ -41,8 +41,8 @@ const signUp = async (req, res) => {
     res.cookie('jwt', refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'None', // required if frontend and backend are on different domains
-      maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
+      sameSite: 'None',
+      maxAge: 7 * 24 * 60 * 60 * 1000
     });
 
     res.status(201).json({

@@ -40,7 +40,6 @@ exports.applyForJob = async (req, res) => {
       });
     }
 
-    // Create application
     const applicationData = {
       job: jobId,
       applicant: req.user.id,
@@ -49,7 +48,6 @@ exports.applyForJob = async (req, res) => {
       profileData: profileData || {}
     };
 
-    // Handle resume upload if present
     if (req.file) {
       applicationData.resume = {
         filename: req.file.filename,
@@ -244,12 +242,10 @@ exports.updateApplicationStatus = async (req, res) => {
       });
     }
 
-    // Update interview details if provided
     if (interviewDetails && status === 'interview-scheduled') {
       application.interviewDetails = interviewDetails;
     }
 
-    // Update feedback if provided
     if (feedback) {
       application.feedback = feedback;
     }
@@ -270,7 +266,6 @@ exports.updateApplicationStatus = async (req, res) => {
   }
 };
 
-// Get single application details
 exports.getApplicationById = async (req, res) => {
   try {
     const { applicationId } = req.params;
@@ -287,7 +282,6 @@ exports.getApplicationById = async (req, res) => {
       });
     }
 
-    // Check authorization
     const isOwner = application.applicant._id.toString() === req.user.id;
     const isEmployer = application.job.postedBy && application.job.postedBy.toString() === req.user.id;
 
@@ -311,7 +305,6 @@ exports.getApplicationById = async (req, res) => {
   }
 };
 
-// Withdraw application (Job seekers only)
 exports.withdrawApplication = async (req, res) => {
   try {
     const { applicationId } = req.params;
@@ -325,7 +318,6 @@ exports.withdrawApplication = async (req, res) => {
       });
     }
 
-    // Check if user owns the application
     if (application.applicant.toString() !== req.user.id) {
       return res.status(403).json({
         success: false,
@@ -333,7 +325,6 @@ exports.withdrawApplication = async (req, res) => {
       });
     }
 
-    // Check if application can be withdrawn
     if (['selected', 'rejected'].includes(application.status)) {
       return res.status(400).json({
         success: false,
@@ -341,7 +332,6 @@ exports.withdrawApplication = async (req, res) => {
       });
     }
 
-    // Update status to withdrawn
     application.status = 'withdrawn';
     application.timeline.push({
       status: 'withdrawn',
@@ -351,7 +341,6 @@ exports.withdrawApplication = async (req, res) => {
 
     await application.save();
 
-    // Decrement job application count
     await Job.findByIdAndUpdate(application.job, { $inc: { applicationsCount: -1 } });
 
     res.json({
@@ -367,12 +356,10 @@ exports.withdrawApplication = async (req, res) => {
   }
 };
 
-// Get application statistics (for employer)
 exports.getApplicationStats = async (req, res) => {
   try {
     const { jobId } = req.params;
 
-    // Verify job ownership
     const job = await Job.findById(jobId);
     if (!job || job.postedBy.toString() !== req.user.id) {
       return res.status(403).json({
@@ -391,7 +378,6 @@ exports.getApplicationStats = async (req, res) => {
       }
     ]);
 
-    // Convert to object with default values
     const statusCounts = {
       submitted: 0,
       'under-review': 0,

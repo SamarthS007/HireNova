@@ -57,7 +57,7 @@ const ApplicationCard = ({ application }) => {
     setLoading(true);
     try {
       await applicationAPI.withdrawApplication(application._id);
-      window.location.reload(); // Simple refresh for now
+      window.location.reload();
     } catch (error) {
       console.error('Error withdrawing application:', error);
       alert('Failed to withdraw application');
@@ -71,7 +71,6 @@ const ApplicationCard = ({ application }) => {
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-200">
       <div className="p-6">
-        {/* Header */}
         <div className="flex justify-between items-start mb-4">
           <div className="flex-1">
             <div className="flex items-center gap-3 mb-2">
@@ -112,7 +111,6 @@ const ApplicationCard = ({ application }) => {
           )}
         </div>
 
-        {/* Job Details */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
           <div className="flex items-center text-sm text-gray-600">
             <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
@@ -132,7 +130,6 @@ const ApplicationCard = ({ application }) => {
           </div>
         </div>
 
-        {/* Application Timeline */}
         {application.timeline && application.timeline.length > 0 && (
           <div className="mb-4">
             <h4 className="text-sm font-medium text-gray-700 mb-3">Application Timeline</h4>
@@ -157,7 +154,6 @@ const ApplicationCard = ({ application }) => {
           </div>
         )}
 
-        {/* Interview Details */}
         {application.interviewDetails && application.status === 'interview-scheduled' && (
           <div className="mb-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
             <h4 className="text-sm font-semibold text-blue-900 mb-2">
@@ -190,7 +186,6 @@ const ApplicationCard = ({ application }) => {
           </div>
         )}
 
-        {/* Feedback */}
         {application.feedback && (
           <div className="mb-4 p-4 bg-gray-50 rounded-lg">
             <h4 className="text-sm font-semibold text-gray-900 mb-2">
@@ -221,7 +216,6 @@ const ApplicationCard = ({ application }) => {
           </div>
         )}
 
-        {/* Cover Letter Preview */}
         {application.coverLetter && (
           <div className="mb-4">
             <h4 className="text-sm font-medium text-gray-700 mb-2">Cover Letter</h4>
@@ -233,7 +227,6 @@ const ApplicationCard = ({ application }) => {
           </div>
         )}
 
-        {/* Footer */}
         <div className="flex items-center justify-between pt-4 border-t border-gray-100">
           <div className="text-sm text-gray-500">
             Applied {application.appliedAgo || formatDate(application.createdAt)}

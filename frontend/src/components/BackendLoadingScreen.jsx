@@ -52,7 +52,6 @@ const BackendLoadingScreen = ({ onBackendReady }) => {
   }, []);
 
   useEffect(() => {
-    // Update loading stages based on elapsed time
     const currentStage = loadingStages.findIndex(stage => elapsedTime * 1000 < stage.duration);
     setLoadingStage(currentStage === -1 ? loadingStages.length - 1 : currentStage);
   }, [elapsedTime]);
@@ -61,10 +60,8 @@ const BackendLoadingScreen = ({ onBackendReady }) => {
     let retryInterval;
 
     const startHealthCheck = () => {
-      // Initial check
       checkBackendHealth();
       
-      // Check every 3 seconds
       retryInterval = setInterval(async () => {
         const isReady = await checkBackendHealth();
         if (!isReady) {
@@ -73,7 +70,6 @@ const BackendLoadingScreen = ({ onBackendReady }) => {
       }, 3000);
     };
 
-    // Start checking after 2 seconds
     const initialDelay = setTimeout(startHealthCheck, 2000);
 
     return () => {
@@ -90,7 +86,6 @@ const BackendLoadingScreen = ({ onBackendReady }) => {
 
   const getProgressPercentage = () => {
     if (backendStatus === 'ready') return 100;
-    // Simulate progress based on typical Render cold start times (30-60 seconds)
     return Math.min(90, (elapsedTime / 60) * 100);
   };
 
@@ -110,7 +105,6 @@ const BackendLoadingScreen = ({ onBackendReady }) => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-600 via-purple-600 to-indigo-800 flex items-center justify-center relative overflow-hidden">
-      {/* Animated Background Elements */}
       <div className="absolute inset-0">
         <div className="absolute top-20 left-20 w-32 h-32 bg-white opacity-10 rounded-full animate-pulse"></div>
         <div className="absolute top-60 right-32 w-24 h-24 bg-white opacity-5 rounded-full animate-bounce" style={{animationDelay: '1s'}}></div>
@@ -119,7 +113,6 @@ const BackendLoadingScreen = ({ onBackendReady }) => {
       </div>
 
       <div className="bg-white/10 backdrop-blur-lg rounded-3xl p-8 max-w-md w-full mx-4 text-center shadow-2xl border border-white/20">
-        {/* Logo Section */}
         <div className="mb-8">
           <div className="flex items-center justify-center mb-6">
             <div className="relative group">
@@ -136,12 +129,9 @@ const BackendLoadingScreen = ({ onBackendReady }) => {
           <p className="text-blue-100 text-base">Professional Job Portal</p>
         </div>
 
-        {/* Main Spinner */}
         <div className="mb-6">
           <div className="relative w-24 h-24 mx-auto">
-            {/* Outer ring */}
             <div className="absolute inset-0 border-4 border-white/20 rounded-full"></div>
-            {/* Progress ring */}
             <div 
               className="absolute inset-0 border-4 border-transparent border-t-white rounded-full animate-spin"
               style={{
@@ -153,7 +143,6 @@ const BackendLoadingScreen = ({ onBackendReady }) => {
           </div>
         </div>
 
-        {/* Loading Message */}
         <div className="mb-6">
           <h2 className="text-xl font-semibold text-white mb-2">
             {backendStatus === 'ready' ? 'Ready!' : 'Starting Backend...'}
@@ -163,7 +152,6 @@ const BackendLoadingScreen = ({ onBackendReady }) => {
           </p>
         </div>
 
-        {/* Progress Bar */}
         <div className="mb-4">
           <div className="bg-white/20 rounded-full h-3 overflow-hidden">
             <div 
@@ -177,7 +165,6 @@ const BackendLoadingScreen = ({ onBackendReady }) => {
           </div>
         </div>
 
-        {/* Status Info */}
         <div className="text-xs text-blue-200 space-y-1">
           <div className="flex justify-between">
             <span>Backend Status:</span>
@@ -189,7 +176,6 @@ const BackendLoadingScreen = ({ onBackendReady }) => {
           </div>
         </div>
 
-        {/* Fun Fact */}
         {elapsedTime > 15 && (
           <div className="mt-4 p-3 bg-white/10 rounded-lg border border-white/20">
             <p className="text-xs text-blue-100">
@@ -199,7 +185,6 @@ const BackendLoadingScreen = ({ onBackendReady }) => {
           </div>
         )}
 
-        {/* Long wait message */}
         {elapsedTime > 45 && (
           <div className="mt-3 text-xs text-yellow-200">
             <p>Taking longer than usual? The server might be extra sleepy today!</p>
@@ -207,7 +192,6 @@ const BackendLoadingScreen = ({ onBackendReady }) => {
         )}
       </div>
 
-      {/* Floating particles animation */}
       <style jsx>{`
         @keyframes float {
           0%, 100% { transform: translateY(0px) rotate(0deg); }

@@ -9,7 +9,6 @@ const api = axios.create({
   },
 });
 
-// Add auth interceptor
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token');
   if (token) {
@@ -19,7 +18,6 @@ api.interceptors.request.use((config) => {
 });
 
 export const marketIntelligenceAPI = {
-  // Get comprehensive market intelligence data
   getMarketIntelligence: async (jobTitle, location) => {
     try {
       const response = await api.get(`/market-intelligence/${encodeURIComponent(jobTitle)}/${encodeURIComponent(location)}`);
@@ -33,7 +31,6 @@ export const marketIntelligenceAPI = {
     }
   },
 
-  // Get quick market stats
   getMarketStats: async (jobTitle, location = 'India') => {
     try {
       const response = await api.get(`/market-stats/${encodeURIComponent(jobTitle)}`, {
@@ -46,7 +43,6 @@ export const marketIntelligenceAPI = {
     }
   },
 
-  // Get trending skills for a job title
   getTrendingSkills: async (jobTitle, location = 'India') => {
     try {
       const response = await api.get(`/trending-skills/${encodeURIComponent(jobTitle)}`, {

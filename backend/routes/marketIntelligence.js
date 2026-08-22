@@ -2,7 +2,6 @@ const express = require('express');
 const router = express.Router();
 const serperService = require('../services/serperService');
 
-// Get job market intelligence
 router.get('/market-intelligence/:jobTitle/:location', async (req, res) => {
   try {
     const { jobTitle, location } = req.params;
@@ -32,13 +31,11 @@ router.get('/market-intelligence/:jobTitle/:location', async (req, res) => {
   }
 });
 
-// Get quick job market stats
 router.get('/market-stats/:jobTitle', async (req, res) => {
   try {
     const { jobTitle } = req.params;
     const location = req.query.location || 'United States';
     
-    // Quick search for basic stats
     const searchQuery = `${jobTitle} jobs ${location} 2024`;
     const searchResults = await serperService.search(searchQuery, { num: 5 });
     
@@ -64,7 +61,6 @@ router.get('/market-stats/:jobTitle', async (req, res) => {
   }
 });
 
-// Get trending skills for a job title
 router.get('/trending-skills/:jobTitle', async (req, res) => {
   try {
     const { jobTitle } = req.params;

@@ -4,7 +4,6 @@ const Footer = () => {
     <footer className="bg-gray-900 text-white py-8 mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-          {/* Brand Section */}
           <div className="text-center md:text-left">
             <div className="flex items-center justify-center md:justify-start mb-2">
               <img 
@@ -17,7 +16,6 @@ const Footer = () => {
             <p className="text-gray-400 text-sm mt-1">Professional Job Portal Platform</p>
           </div>
 
-          {/* Links Section */}
           <div className="flex items-center space-x-6">
             <a
               href="https://github.com/devlohani99/Jobby"
@@ -52,7 +50,6 @@ const Footer = () => {
             </a>
           </div>
 
-          {/* Copyright */}
           <div className="text-center md:text-right">
             <p className="text-gray-400 text-sm">
               2026 HireNova. Built by DevLohani
@@ -63,7 +60,6 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Divider */}
         <div className="border-t border-gray-800 mt-6 pt-6">
           <div className="text-center">
             <p className="text-gray-400 text-xs">

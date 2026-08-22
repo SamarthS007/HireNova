@@ -14,7 +14,7 @@ import Homepage from './components/Homepage';
 
 const AppContent = () => {
   const [currentView, setCurrentView] = useState('homepage');
-  const [dashboardView, setDashboardView] = useState('dashboard'); // dashboard, profile
+  const [dashboardView, setDashboardView] = useState('dashboard');
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [backendReady, setBackendReady] = useState(false);
@@ -23,7 +23,6 @@ const AppContent = () => {
   const userMenuRef = useRef(null);
   const hasForcedDashboardRef = useRef(false);
 
-  // Check backend health on app load
   useEffect(() => {
     const checkBackendHealth = async () => {
       try {
@@ -36,7 +35,6 @@ const AppContent = () => {
         }
       } catch (error) {
         console.log('Backend still starting...');
-        // Backend not ready yet, loading screen will handle retries
       } finally {
         setCheckingBackend(false);
       }
@@ -51,7 +49,6 @@ const AppContent = () => {
   };
 
   const handleAuthSuccess = () => {
-    // When authentication succeeds, drop the user into their dashboard view
     setCurrentView('dashboard');
     setDashboardView('dashboard');
   };
@@ -94,7 +91,6 @@ const AppContent = () => {
     return <LoadingScreen message="Initializing your workspace..." />;
   }
 
-  // Show backend loading screen if backend is not ready and user is authenticated
   if (isAuthenticated && !backendReady) {
     return <BackendLoadingScreen onBackendReady={handleBackendReady} />;
   }
@@ -122,7 +118,6 @@ const AppContent = () => {
                 </div>
               </div>
               
-              {/* Desktop Navigation */}
               <div className="hidden md:flex space-x-2 ml-8">
                 <button
                   onClick={() => setCurrentView('homepage')}
@@ -237,7 +232,6 @@ const AppContent = () => {
             </div>
           </div>
 
-          {/* Mobile Navigation Menu */}
           {showMobileMenu && (
             <div className="md:hidden border-t border-gray-200 pt-4 pb-3">
               <div className="space-y-1">
@@ -304,7 +298,6 @@ const AppContent = () => {
           <JobSeekerDashboard onNavigateHome={() => setCurrentView('homepage')} />
         )}
 
-        {/* Notification Panel */}
 
         <Footer />
       </div>
@@ -324,7 +317,6 @@ const AppContent = () => {
         </div>
       ) : (
         <div className="min-h-screen relative">
-          {/* Top Navigation Bar */}
           <nav className="absolute top-0 left-0 right-0 z-10 p-4">
             <div className="flex justify-between items-center">
               <div className="text-gray-900">

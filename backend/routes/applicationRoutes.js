@@ -15,7 +15,6 @@ const {
 const { authenticateToken } = require('../middleware/authenticateToken');
 const { authorizeRoles } = require('../middleware/authorizeRoles');
 
-// Configure multer for file uploads
 const uploadDir = path.join(__dirname, '..', 'uploads', 'resumes');
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
@@ -44,24 +43,20 @@ const upload = multer({
   storage,
   fileFilter,
   limits: {
-    fileSize: 5 * 1024 * 1024 // 5MB limit
+    fileSize: 5 * 1024 * 1024
   }
 });
 
-// All routes require authentication
 router.use(authenticateToken);
 
-// Job seeker routes
 router.post('/apply/:jobId', authorizeRoles('jobseeker'), upload.single('resume'), applyForJob);
 router.get('/my-applications', authorizeRoles('jobseeker'), getMyApplications);
 router.patch('/withdraw/:applicationId', authorizeRoles('jobseeker'), withdrawApplication);
 
-// Employer routes
 router.get('/job/:jobId', authorizeRoles('employer'), getJobApplications);
 router.patch('/status/:applicationId', authorizeRoles('employer'), updateApplicationStatus);
 router.get('/stats/:jobId', authorizeRoles('employer'), getApplicationStats);
 
-// Shared routes
 router.get('/:applicationId', getApplicationById);
 
 module.exports = router;

@@ -3,7 +3,7 @@ import marketIntelligenceAPI from '../services/marketIntelligenceAPI';
 
 const DEFAULT_JOB_TITLE = 'Software Engineer';
 const DEFAULT_LOCATION = 'Bengaluru, India';
-const USD_TO_INR_EXCHANGE_RATE = 83; // Approximate USD→INR conversion used for API salary data
+const USD_TO_INR_EXCHANGE_RATE = 83;
 const inrFormatter = new Intl.NumberFormat('en-IN', {
   style: 'currency',
   currency: 'INR',

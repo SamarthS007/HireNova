@@ -23,7 +23,6 @@ api.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
 
-    // Optional: Avoid retrying login/signup/refresh requests
     const isAuthRoute = originalRequest.url.includes('/auth/signin') || 
                         originalRequest.url.includes('/auth/signup') || 
                         originalRequest.url.includes('/auth/refresh');
@@ -32,27 +31,21 @@ api.interceptors.response.use(
       originalRequest._retry = true;
 
       try {
-        // Attempt to refresh token using the http-only cookie
         const refreshResponse = await api.get('/auth/refresh');
         
         if (refreshResponse.success && refreshResponse.data.token) {
           const newToken = refreshResponse.data.token;
           
-          // Update local storage token
           tokenManager.setToken(newToken);
           
-          // Retry original request with new token
           originalRequest.headers.Authorization = `Bearer ${newToken}`;
-          // Let's use axios(originalRequest) instead of api(originalRequest) directly
-          // Wait, returning axios instance with config will use interceptors again.
           const retryResponse = await axios({
              ...originalRequest,
-             baseURL: '', // avoid appending base url again if url is absolute, but originalRequest usually has full config
+             baseURL: '',
           });
           return retryResponse.data;
         }
       } catch (refreshError) {
-        // If refresh fails, log out
         localStorage.removeItem('token');
         localStorage.removeItem('user');
         window.location.href = '/';
@@ -62,7 +55,6 @@ api.interceptors.response.use(
     }
 
     if (error.response?.status === 401 && !isAuthRoute && localStorage.getItem('token')) {
-       // fallback catch
        localStorage.removeItem('token');
        localStorage.removeItem('user');
        window.location.href = '/';

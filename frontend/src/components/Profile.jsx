@@ -103,7 +103,6 @@ const Profile = ({ userType = 'jobseeker' }) => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
       <div className="bg-white shadow-sm border-b">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-6">
@@ -140,10 +139,8 @@ const Profile = ({ userType = 'jobseeker' }) => {
         </div>
       </div>
 
-      {/* Profile Content */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-          {/* Profile Header */}
           <div className="relative bg-linear-to-r from-blue-500 to-blue-600 px-6 py-8">
             <div className="flex items-center space-x-4">
               <div className="relative">
@@ -181,7 +178,6 @@ const Profile = ({ userType = 'jobseeker' }) => {
             </div>
           </div>
 
-          {/* Navigation Tabs */}
           <div className="border-b border-gray-200">
             <nav className="flex px-6">
               {[
@@ -204,7 +200,6 @@ const Profile = ({ userType = 'jobseeker' }) => {
             </nav>
           </div>
 
-          {/* Tab Content */}
           <div className="p-6">
             {activeTab === 'personal' && (
               <div className="space-y-6">
@@ -554,7 +549,6 @@ const Profile = ({ userType = 'jobseeker' }) => {
         </div>
       </div>
 
-      {/* Hidden file inputs */}
       <input
         ref={fileInputRef}
         type="file"

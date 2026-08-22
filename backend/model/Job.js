@@ -150,7 +150,6 @@ const jobSchema = new mongoose.Schema({
   toObject: { virtuals: true }
 });
 
-// Indexes for better query performance
 jobSchema.index({ title: 'text', description: 'text', skills: 'text' });
 jobSchema.index({ 'location.city': 1, 'location.state': 1 });
 jobSchema.index({ category: 1, employmentType: 1 });
@@ -158,7 +157,6 @@ jobSchema.index({ createdAt: -1 });
 jobSchema.index({ postedBy: 1 });
 jobSchema.index({ isActive: 1 });
 
-// Virtual for job age
 jobSchema.virtual('postedAgo').get(function() {
   const now = new Date();
   const posted = new Date(this.createdAt);
@@ -172,7 +170,6 @@ jobSchema.virtual('postedAgo').get(function() {
   return `${Math.floor(diffDays / 30)} months ago`;
 });
 
-// Virtual for salary range
 jobSchema.virtual('salaryRange').get(function() {
   if (!this.salary.min && !this.salary.max) return 'Not disclosed';
   if (this.salary.min && this.salary.max) {
@@ -184,14 +181,11 @@ jobSchema.virtual('salaryRange').get(function() {
   return `Up to ${this.salary.currency} ${this.salary.max.toLocaleString()}`;
 });
 
-// Pre-save middleware
 jobSchema.pre('save', function(next) {
-  // Ensure skills are unique and clean
   if (this.skills) {
     this.skills = [...new Set(this.skills.filter(skill => skill.trim()))];
   }
   
-  // Clean requirements and benefits
   if (this.requirements) {
     this.requirements = this.requirements.filter(req => req.trim());
   }
@@ -202,7 +196,6 @@ jobSchema.pre('save', function(next) {
   next();
 });
 
-// Static methods
 jobSchema.statics.findActiveJobs = function() {
   return this.find({ isActive: true });
 };
@@ -218,7 +211,6 @@ jobSchema.statics.searchJobs = function(query) {
   }).sort({ score: { $meta: 'textScore' } });
 };
 
-// Instance methods
 jobSchema.methods.incrementViews = function() {
   this.viewsCount += 1;
   return this.save();

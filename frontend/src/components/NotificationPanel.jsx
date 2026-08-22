@@ -4,7 +4,7 @@ import { notificationAPI } from '../services/enhancedAPI';
 const NotificationPanel = ({ isOpen, onClose }) => {
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState('all'); // all, unread, applications, jobs
+  const [filter, setFilter] = useState('all');
 
   useEffect(() => {
     if (isOpen) {
@@ -61,7 +61,6 @@ const NotificationPanel = ({ isOpen, onClose }) => {
     }
   };
 
-  // Mock data for demo
   const mockNotifications = [
     {
       _id: '1',
@@ -69,7 +68,7 @@ const NotificationPanel = ({ isOpen, onClose }) => {
       message: 'John Doe applied for Senior Frontend Developer position',
       type: 'application',
       isRead: false,
-      createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(), // 2 hours ago
+      createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
       actionUrl: '/applications/123'
     },
     {
@@ -78,7 +77,7 @@ const NotificationPanel = ({ isOpen, onClose }) => {
       message: 'Your application for Full Stack Engineer has been reviewed',
       type: 'status_update',
       isRead: false,
-      createdAt: new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString(), // 5 hours ago
+      createdAt: new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString(),
       actionUrl: '/applications/456'
     },
     {
@@ -87,7 +86,7 @@ const NotificationPanel = ({ isOpen, onClose }) => {
       message: 'Interview scheduled for React Developer position on Jan 15, 2026',
       type: 'interview',
       isRead: true,
-      createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(), // 1 day ago
+      createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
       actionUrl: '/interviews/789'
     },
     {
@@ -96,7 +95,7 @@ const NotificationPanel = ({ isOpen, onClose }) => {
       message: 'We found 3 new jobs matching your preferences',
       type: 'job_match',
       isRead: true,
-      createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(), // 2 days ago
+      createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
       actionUrl: '/jobs/recommended'
     }
   ];
@@ -135,10 +134,8 @@ const NotificationPanel = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
-      {/* Blur background overlay */}
       <div className="absolute inset-0 backdrop-blur-md" onClick={onClose}></div>
       <div className="relative bg-white w-full max-w-md h-full shadow-xl overflow-hidden">
-        {/* Header */}
         <div className="bg-white border-b border-gray-200 px-6 py-4">
           <div className="flex items-center justify-between">
             <div>
@@ -167,7 +164,6 @@ const NotificationPanel = ({ isOpen, onClose }) => {
             </div>
           </div>
 
-          {/* Filters */}
           <div className="flex space-x-2 mt-4">
             {['all', 'unread', 'applications', 'jobs'].map((filterType) => (
               <button
@@ -185,7 +181,6 @@ const NotificationPanel = ({ isOpen, onClose }) => {
           </div>
         </div>
 
-        {/* Notifications List */}
         <div className="flex-1 overflow-y-auto">
           {loading ? (
             <div className="flex items-center justify-center py-12">
@@ -243,7 +238,6 @@ const NotificationPanel = ({ isOpen, onClose }) => {
                         </div>
                       </div>
 
-                      {/* Action buttons for specific notification types */}
                       {notification.type === 'application' && (
                         <div className="mt-3 flex space-x-2">
                           <button className="px-3 py-1 bg-blue-100 text-blue-700 text-xs rounded-full hover:bg-blue-200 transition-colors">
@@ -270,7 +264,6 @@ const NotificationPanel = ({ isOpen, onClose }) => {
           )}
         </div>
 
-        {/* Footer */}
         <div className="border-t border-gray-200 px-6 py-3 bg-gray-50">
           <button className="w-full text-center text-sm text-blue-600 hover:text-blue-700 font-medium">
             View All Notifications

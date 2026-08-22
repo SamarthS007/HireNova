@@ -2,20 +2,17 @@ const Job = require('../model/Job');
 const Application = require('../model/Application');
 const mongoose = require('mongoose');
 
-// Create a new job (Employers only)
 exports.createJob = async (req, res) => {
   try {
     const jobData = {
       ...req.body,
       postedBy: req.user.id,
-      // Ensure required location fields are provided with defaults if missing
       location: {
         city: req.body.location?.city || req.body.city || 'Not specified',
         state: req.body.location?.state || req.body.state || 'Not specified', 
         country: req.body.location?.country || req.body.country || 'India',
         remote: req.body.location?.remote || req.body.remote || false
       },
-      // Ensure isActive is explicitly set
       isActive: req.body.isActive !== undefined ? req.body.isActive : true
     };
 
@@ -52,7 +49,6 @@ exports.createJob = async (req, res) => {
   }
 };
 
-// Get all jobs with filtering and search
 exports.getAllJobs = async (req, res) => {
   try {
     const {
@@ -72,7 +68,6 @@ exports.getAllJobs = async (req, res) => {
 
     const skip = (parseInt(page) - 1) * parseInt(limit);
 
-    // Build filter object
     const filter = { isActive: true };
 
     console.log('getAllJobs called with params:', req.query);
@@ -113,7 +108,6 @@ exports.getAllJobs = async (req, res) => {
 
     console.log('Final filter:', JSON.stringify(filter, null, 2));
 
-    // Build sort object
     const sort = {};
     if (search && !sortBy) {
       sort.score = { $meta: 'textScore' };
@@ -153,12 +147,10 @@ exports.getAllJobs = async (req, res) => {
   }
 };
 
-// Get single job by ID
 exports.getJobById = async (req, res) => {
   try {
     const jobId = req.params.id;
     
-    // Check if this is a remote job ID (starts with "remote_" or is just "remote")
     if (jobId.startsWith('remote_') || jobId === 'remote') {
       return res.status(400).json({
         success: false,
@@ -166,7 +158,6 @@ exports.getJobById = async (req, res) => {
       });
     }
 
-    // Validate if jobId is a valid ObjectId format
     if (!jobId.match(/^[0-9a-fA-F]{24}$/)) {
       return res.status(400).json({
         success: false,
@@ -185,7 +176,6 @@ exports.getJobById = async (req, res) => {
       });
     }
 
-    // Increment view count
     await Job.findByIdAndUpdate(jobId, { $inc: { viewsCount: 1 } });
 
     res.json({
@@ -204,7 +194,6 @@ exports.getJobById = async (req, res) => {
   }
 };
 
-// Update job (Employers only)
 exports.updateJob = async (req, res) => {
   try {
     const job = await Job.findById(req.params.id);
@@ -216,7 +205,6 @@ exports.updateJob = async (req, res) => {
       });
     }
 
-    // Check if user owns the job
     if (job.postedBy.toString() !== req.user.id) {
       return res.status(403).json({
         success: false,
@@ -254,7 +242,6 @@ exports.updateJob = async (req, res) => {
   }
 };
 
-// Delete job (Employers only)
 exports.deleteJob = async (req, res) => {
   try {
     const job = await Job.findById(req.params.id);
@@ -266,7 +253,6 @@ exports.deleteJob = async (req, res) => {
       });
     }
 
-    // Check if user owns the job
     if (job.postedBy.toString() !== req.user.id) {
       return res.status(403).json({
         success: false,
@@ -274,7 +260,6 @@ exports.deleteJob = async (req, res) => {
       });
     }
 
-    // Soft delete - just mark as inactive
     await Job.findByIdAndUpdate(req.params.id, { isActive: false });
 
     res.json({
@@ -290,7 +275,6 @@ exports.deleteJob = async (req, res) => {
   }
 };
 
-// Get jobs posted by current employer
 exports.getMyJobs = async (req, res) => {
   try {
     const {
@@ -316,7 +300,6 @@ exports.getMyJobs = async (req, res) => {
 
     const total = await Job.countDocuments(filter);
 
-    // Get application counts for each job
     const jobsWithStats = await Promise.all(
       jobs.map(async (job) => {
         const applicationCount = await Application.countDocuments({ job: job._id });
@@ -347,7 +330,6 @@ exports.getMyJobs = async (req, res) => {
   }
 };
 
-// Get job statistics (for employer dashboard)
 exports.getJobStats = async (req, res) => {
   try {
     const employerId = req.user.id;

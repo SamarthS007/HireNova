@@ -26,7 +26,6 @@ export const AuthProvider = ({ children }) => {
         setUser(userData);
       } catch (error) {
         console.error('Error parsing stored user data:', error);
-        // If stored user data is corrupted, clear it
         localStorage.removeItem('user');
         tokenManager.removeToken();
       }
