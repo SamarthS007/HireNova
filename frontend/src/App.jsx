@@ -11,7 +11,7 @@ import LoadingScreen from './components/LoadingScreen';
 import BackendLoadingScreen from './components/BackendLoadingScreen';
 import Footer from './components/Footer';
 import Homepage from './components/Homepage';
-
+//hi guyssss
 const AppContent = () => {
   const [currentView, setCurrentView] = useState('homepage');
   const [dashboardView, setDashboardView] = useState('dashboard');
@@ -95,9 +95,9 @@ const AppContent = () => {
     return <BackendLoadingScreen onBackendReady={handleBackendReady} />;
   }
 
-  
+
   if (isAuthenticated && user) {
-    
+
     const NavHeader = () => (
       <div className="bg-white/95 backdrop-blur-md shadow-lg border-b border-blue-100 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -105,10 +105,10 @@ const AppContent = () => {
             <div className="flex items-center space-x-6">
               <div className="flex items-center space-x-4 group cursor-pointer" onClick={() => setCurrentView('homepage')}>
                 <div className="relative">
-                  <img 
-                    src="/images/jobbylogo.png" 
+                  <img
+                    src="/images/jobbylogo.png"
                     alt="HireNova Logo"
-                    className="h-12 w-12 rounded-xl shadow-lg ring-2 ring-blue-100 group-hover:ring-blue-300 transition-all duration-300 group-hover:scale-105" 
+                    className="h-12 w-12 rounded-xl shadow-lg ring-2 ring-blue-100 group-hover:ring-blue-300 transition-all duration-300 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 </div>
@@ -117,7 +117,7 @@ const AppContent = () => {
                   <p className="text-sm text-gray-500 group-hover:text-blue-600 transition-colors duration-300">Professional Job Portal</p>
                 </div>
               </div>
-              
+
               <div className="hidden md:flex space-x-2 ml-8">
                 <button
                   onClick={() => setCurrentView('homepage')}
@@ -130,11 +130,10 @@ const AppContent = () => {
                     setCurrentView('dashboard');
                     setDashboardView('dashboard');
                   }}
-                  className={`px-4 py-2 rounded-xl font-medium text-sm transition-all duration-200 ${
-                    dashboardView === 'dashboard'
+                  className={`px-4 py-2 rounded-xl font-medium text-sm transition-all duration-200 ${dashboardView === 'dashboard'
                       ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg'
                       : 'text-gray-600 hover:text-blue-600 hover:bg-blue-50'
-                  }`}
+                    }`}
                 >
                   Dashboard
                 </button>
@@ -143,15 +142,14 @@ const AppContent = () => {
                     setCurrentView('dashboard');
                     setDashboardView('profile');
                   }}
-                  className={`px-3 py-2 rounded-lg font-medium text-sm transition-colors ${
-                    dashboardView === 'profile'
+                  className={`px-3 py-2 rounded-lg font-medium text-sm transition-colors ${dashboardView === 'profile'
                       ? 'bg-blue-100 text-blue-700'
                       : 'text-gray-600 hover:text-blue-600'
-                  }`}
+                    }`}
                 >
                   Profile
                 </button>
-                
+
               </div>
             </div>
 
@@ -181,10 +179,10 @@ const AppContent = () => {
                     </p>
                     <p className="text-xs text-gray-500 capitalize">{user.role || 'User'}</p>
                   </div>
-                  <svg 
+                  <svg
                     className={`w-4 h-4 text-gray-400 transition-transform ${showUserMenu ? 'rotate-180' : ''}`}
-                    fill="none" 
-                    stroke="currentColor" 
+                    fill="none"
+                    stroke="currentColor"
                     viewBox="0 0 24 24"
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -201,7 +199,7 @@ const AppContent = () => {
                       <p className="text-xs text-gray-500">{user.email}</p>
                       <p className="text-xs text-blue-600 capitalize">{user.role} Account</p>
                     </div>
-                    
+
                     <button
                       onClick={() => {
                         setDashboardView('profile');
@@ -250,11 +248,10 @@ const AppContent = () => {
                     setCurrentView('dashboard');
                     setShowMobileMenu(false);
                   }}
-                  className={`w-full text-left px-3 py-2 rounded-lg font-medium text-sm transition-colors ${
-                    dashboardView === 'dashboard'
+                  className={`w-full text-left px-3 py-2 rounded-lg font-medium text-sm transition-colors ${dashboardView === 'dashboard'
                       ? 'bg-blue-100 text-blue-700'
                       : 'text-gray-600 hover:text-blue-600'
-                  }`}
+                    }`}
                 >
                   Dashboard
                 </button>
@@ -264,15 +261,14 @@ const AppContent = () => {
                     setCurrentView('dashboard');
                     setShowMobileMenu(false);
                   }}
-                  className={`w-full text-left px-3 py-2 rounded-lg font-medium text-sm transition-colors ${
-                    dashboardView === 'profile'
+                  className={`w-full text-left px-3 py-2 rounded-lg font-medium text-sm transition-colors ${dashboardView === 'profile'
                       ? 'bg-blue-100 text-blue-700'
                       : 'text-gray-600 hover:text-blue-600'
-                  }`}
+                    }`}
                 >
                   Profile
                 </button>
-                
+
               </div>
             </div>
           )}
@@ -284,7 +280,7 @@ const AppContent = () => {
       <div>
         <NavHeader />
         {currentView === 'homepage' ? (
-          <Homepage 
+          <Homepage
             onSignIn={() => setCurrentView('signin')}
             onSignUp={() => setCurrentView('signup')}
             onPostJob={() => setCurrentView('signup')}
@@ -308,7 +304,7 @@ const AppContent = () => {
     <div>
       {currentView === 'homepage' ? (
         <div>
-          <Homepage 
+          <Homepage
             onSignIn={() => setCurrentView('signin')}
             onSignUp={() => setCurrentView('signup')}
             onPostJob={() => setCurrentView('signup')}
@@ -320,7 +316,7 @@ const AppContent = () => {
           <nav className="absolute top-0 left-0 right-0 z-10 p-4">
             <div className="flex justify-between items-center">
               <div className="text-gray-900">
-                <button 
+                <button
                   onClick={() => setCurrentView('homepage')}
                   className="text-left hover:opacity-80 transition-opacity"
                 >
@@ -332,21 +328,19 @@ const AppContent = () => {
                 <div className="flex space-x-1">
                   <button
                     onClick={() => setCurrentView('signin')}
-                    className={`px-6 py-2 rounded-full font-medium transition-all duration-200 ${
-                      currentView === 'signin'
+                    className={`px-6 py-2 rounded-full font-medium transition-all duration-200 ${currentView === 'signin'
                         ? 'bg-blue-400 text-white shadow-md'
                         : 'text-gray-600 hover:text-blue-400 hover:bg-blue-50'
-                    }`}
+                      }`}
                   >
                     Sign In
                   </button>
                   <button
                     onClick={() => setCurrentView('signup')}
-                    className={`px-6 py-2 rounded-full font-medium transition-all duration-200 ${
-                      currentView === 'signup'
+                    className={`px-6 py-2 rounded-full font-medium transition-all duration-200 ${currentView === 'signup'
                         ? 'bg-blue-500 text-white shadow-md'
                         : 'text-gray-600 hover:text-blue-500 hover:bg-blue-50'
-                    }`}
+                      }`}
                   >
                     Sign Up
                   </button>
@@ -355,7 +349,7 @@ const AppContent = () => {
             </div>
           </nav>
 
-        
+
           {currentView === 'signin' ? (
             <SignIn onSwitchToSignUp={() => setCurrentView('signup')} onAuthSuccess={handleAuthSuccess} onBackToHome={() => setCurrentView('homepage')} />
           ) : (
